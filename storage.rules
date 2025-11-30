@@ -1,0 +1,34 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user is part of a couple
+    function isInCouple(pairId) {
+      let coupleData = firestore.get(/databases/(default)/documents/couples/$(pairId)).data;
+      return request.auth.uid == coupleData.userA || request.auth.uid == coupleData.userB;
+    }
+    
+    // Chat images
+    match /chat_images/{pairId}/{imageId} {
+      allow read: if isAuthenticated() && isInCouple(pairId);
+      allow write: if isAuthenticated() && isInCouple(pairId);
+    }
+    
+    // Moments images
+    match /moments_images/{pairId}/{imageId} {
+      allow read: if isAuthenticated() && isInCouple(pairId);
+      allow write: if isAuthenticated() && isInCouple(pairId);
+    }
+    
+    // Voice messages
+    match /voice_messages/{pairId}/{voiceId} {
+      allow read: if isAuthenticated() && isInCouple(pairId);
+      allow write: if isAuthenticated() && isInCouple(pairId);
+    }
+  }
+}

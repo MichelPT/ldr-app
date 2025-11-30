@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user owns the document
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    // Helper function to check if user is part of a couple
+    function isInCouple(pairId) {
+      let coupleData = get(/databases/$(database)/documents/couples/$(pairId)).data;
+      return request.auth.uid == coupleData.userA || request.auth.uid == coupleData.userB;
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(userId);
+    }
+    
+    // Pairing codes collection
+    match /pairingCodes/{code} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow delete: if isAuthenticated();
+    }
+    
+    // Couples collection
+    match /couples/{pairId} {
+      allow read: if isAuthenticated() && isInCouple(pairId);
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && isInCouple(pairId);
+      
+      // Messages subcollection
+      match /messages/{messageId} {
+        allow read: if isAuthenticated() && isInCouple(pairId);
+        allow create: if isAuthenticated() && isInCouple(pairId);
+      }
+      
+      // Moments subcollection
+      match /moments/{momentId} {
+        allow read: if isAuthenticated() && isInCouple(pairId);
+        allow create: if isAuthenticated() && isInCouple(pairId);
+        allow delete: if isAuthenticated() && isInCouple(pairId);
+      }
+      
+      // Tasks subcollection
+      match /tasks/{taskId} {
+        allow read: if isAuthenticated() && isInCouple(pairId);
+        allow write: if isAuthenticated() && isInCouple(pairId);
+      }
+      
+      // Events subcollection
+      match /events/{eventId} {
+        allow read: if isAuthenticated() && isInCouple(pairId);
+        allow write: if isAuthenticated() && isInCouple(pairId);
+      }
+      
+      // Prompts subcollection
+      match /prompts/{promptId} {
+        allow read: if isAuthenticated() && isInCouple(pairId);
+        allow write: if isAuthenticated() && isInCouple(pairId);
+      }
+    }
+  }
+}

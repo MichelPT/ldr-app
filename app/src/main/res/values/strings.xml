@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LDR Connect</string>
+    
+    <!-- Authentication -->
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="name">Name</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    
+    <!-- Pairing -->
+    <string name="generate_code">Generate Code</string>
+    <string name="enter_code">Enter Code</string>
+    <string name="pairing_code">Pairing Code</string>
+    <string name="pair">Pair</string>
+    
+    <!-- Navigation -->
+    <string name="nav_chat">Chat</string>
+    <string name="nav_moments">Moments</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_profile">Profile</string>
+    
+    <!-- Chat -->
+    <string name="type_message">Type a message...</string>
+    <string name="send">Send</string>
+    <string name="attach_photo">Attach Photo</string>
+    
+    <!-- Moments -->
+    <string name="upload_photo">Upload Photo</string>
+    <string name="caption">Caption</string>
+    <string name="delete">Delete</string>
+    
+    <!-- Tasks -->
+    <string name="new_task">New Task</string>
+    <string name="mark_done">Mark Done</string>
+    
+    <!-- Calendar -->
+    <string name="add_event">Add Event</string>
+    <string name="event_title">Event Title</string>
+    <string name="event_date">Date</string>
+    
+    <!-- Widget -->
+    <string name="widget_description">Latest photo from your partner</string>
+    <string name="widget_loading">Loading...</string>
+    <string name="widget_no_photo">No photos yet</string>
+    
+    <!-- Affection Actions -->
+    <string name="send_heart">Send Heart</string>
+    <string name="send_hug">Send Hug</string>
+    
+    <!-- Daily Prompts -->
+    <string name="daily_prompt">Question of the Day</string>
+    <string name="submit_answer">Submit Answer</string>
+    <string name="view_partner_answer">View Partner\'s Answer</string>
+    
+    <!-- General -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="error">Error</string>
+    <string name="loading">Loading...</string>
+</resources>
